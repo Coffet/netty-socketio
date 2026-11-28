@@ -49,6 +49,7 @@ module netty.socketio.core {
   exports com.socketio4j.socketio.store.hazelcast;
   exports com.socketio4j.socketio.store.hazelcast_ringbuffer;
   exports com.socketio4j.socketio.store.nats_pubsub;
+  exports com.socketio4j.socketio.store.postgres;
   exports com.socketio4j.socketio.store.redis_pubsub;
   exports com.socketio4j.socketio.store.redis_reliable;
   exports com.socketio4j.socketio.store.redis_stream;
@@ -77,6 +78,8 @@ module netty.socketio.core {
   requires static com.hazelcast.core;
   requires static redisson;
   requires static io.nats.jnats;
+  requires static org.postgresql.jdbc;
+  requires transitive java.sql;
   requires static kafka.clients;
 
   // ============================================================

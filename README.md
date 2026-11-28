@@ -24,6 +24,38 @@
 
 Socket.IO server implementation for Java based on Netty framework.
 
+## PostgreSQL event distribution
+
+The PostgreSQL event store distributes events between SocketIO4j Java nodes via
+`LISTEN`/`NOTIFY`. Add the PostgreSQL JDBC driver to your application and supply
+a `DataSource`:
+
+```java
+PostgresEventStore events = new PostgresEventStore(
+        dataSource, "my_socketio_cluster", EventStoreMode.MULTI_CHANNEL, null);
+Configuration config = new Configuration();
+config.setStoreFactory(new MemoryStoreFactory(events));
+```
+
+Use the same database, channel and event-store mode on every node. The channel
+must contain only lowercase ASCII letters, digits and underscores, start with a
+letter or underscore, and be at most 63 characters. The store holds one
+dedicated connection for notifications and borrows additional connections for
+publishing and large messages. The caller owns the `DataSource`.
+Publishing performs synchronous database I/O; callbacks run on the notification
+listener thread and should not block.
+
+The database user needs permission to create and modify
+`socketio4j_postgres_attachments`. Large messages are stored there and entries
+older than one hour are cleaned up opportunistically when large messages are
+published. Notifications are ephemeral: events missed during a disconnection
+are not replayed. This implementation is for Java nodes and does **not**
+interoperate with the Node.js PostgreSQL adapter. `MemoryStoreFactory` keeps
+session storage local; it does not share session data between nodes. Polling
+clients still require sticky sessions. PostgreSQL notifications are visible to
+database users, and large event payloads are stored in the attachment table;
+restrict database access accordingly.
+
 ## Documentation
 
 📚 **Full documentation is available at: [https://www.socketio4j.org](https://www.socketio4j.org)**

@@ -131,6 +131,12 @@
       <artifactId>jnats</artifactId>
       <scope>provided</scope>
     </dependency>
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.7.11</version>
+      <scope>provided</scope>
+    </dependency>
   
     <dependency>
       <groupId>org.apache.kafka</groupId>
@@ -295,6 +301,7 @@
             <exclude>**/store/RedissonStoreTest.java</exclude>
             <exclude>**/store/event/HazelcastRingBufferEventStoreTest.java</exclude>
             <exclude>**/store/event/RedisPubSubEventStoreTest.java</exclude>
+            <exclude>**/store/event/PostgresEventStoreTest.java</exclude>
           </excludes>
         </configuration>
         <executions>
@@ -322,6 +329,7 @@
                 <include>**/store/RedissonStoreTest.java</include>
                 <include>**/store/event/HazelcastRingBufferEventStoreTest.java</include>
                 <include>**/store/event/RedisPubSubEventStoreTest.java</include>
+                <include>**/store/event/PostgresEventStoreTest.java</include>
               </includes>
               <excludes combine.self="override">
                 <exclude>**/*$*</exclude>
